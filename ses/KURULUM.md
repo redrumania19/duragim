@@ -9,6 +9,8 @@ Bu klasör, Bir Kıssa videolarında kullanılan **C** anlatıcı sesini her otu
 
 ## Kurulum (GPU gerekmez, CPU'da çalışır)
 
+Varsayılan bulut ortamının açılış betiği bunu otomatik yapar: `/opt/vox` sanal ortamı hazır gelir (`. /opt/vox/bin/activate`). Elle kurmak gerekirse:
+
 ```bash
 python3 -m venv vox && . vox/bin/activate
 pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
@@ -19,7 +21,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('ope
 ## Kullanım
 
 ```bash
-. vox/bin/activate
+. /opt/vox/bin/activate   # ya da elle kurduysan: . vox/bin/activate
 python ses/vox_gen.py <proje_klasoru>            # tüm bölümler
 python ses/vox_gen.py <proje_klasoru> intro outro # sadece belirli bölümler
 ```
